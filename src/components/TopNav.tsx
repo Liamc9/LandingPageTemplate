@@ -1,5 +1,4 @@
 // src/components/TopNav.tsx
-import React from "react";
 import styled, { css } from "styled-components";
 
 export type TopNavLink = { label: string; href: string };

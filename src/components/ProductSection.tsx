@@ -1,5 +1,5 @@
 // src/components/ProductSection.tsx
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import styled from "styled-components";
 
 export type ProductFeature = {

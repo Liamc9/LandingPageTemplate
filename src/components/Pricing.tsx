@@ -1,5 +1,5 @@
 // src/components/Pricing.tsx
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import styled, { css } from "styled-components";
 
 export type PricingPlan = {

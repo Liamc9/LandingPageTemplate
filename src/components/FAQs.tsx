@@ -1,5 +1,4 @@
 // src/components/FAQ.tsx
-import React from "react";
 import styled from "styled-components";
 
 export type FAQItem = { q: string; a: string };
@@ -12,13 +11,7 @@ export type FAQProps = {
   items: FAQItem[];
 };
 
-export default function FAQ({
-  id = "faq",
-  title = "Questions, answered",
-  subtitle,
-  brandName,
-  items,
-}: FAQProps) {
+export default function FAQ({ id = "faq", title = "Questions, answered", subtitle, brandName, items }: FAQProps) {
   if (!items?.length) return null;
 
   return (
@@ -52,12 +45,10 @@ export default function FAQ({
   );
 }
 
-/* styles */
-
 const Section = styled.section`
   padding: 84px 0;
-  border-top: 1px solid rgba(15, 23, 42, 0.06);
-  background: #fff;
+  border-top: 1px solid var(--divider, rgba(15, 23, 42, 0.06));
+  background: var(--surface, #fff);
 `;
 
 const Container = styled.div`
@@ -85,6 +76,7 @@ const Title = styled.h2`
   letter-spacing: -0.02em;
   font-weight: 950;
   max-width: 60ch;
+  color: var(--text, #0f172a);
 `;
 
 const Sub = styled.p`
@@ -103,39 +95,6 @@ const Grid = styled.div`
   margin: 0 auto;
 `;
 
-const Icon = styled.span`
-  width: 34px;
-  height: 34px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-weight: 950;
-  color: #0b1220;
-  background: rgba(46, 204, 113, 0.12);
-  border: 1px solid rgba(46, 204, 113, 0.24);
-  transition: transform 0.2s ease;
-  flex: 0 0 auto;
-`;
-
-const Item = styled.details`
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: var(--r-md, 16px);
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.05);
-  overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-
-  &[open] {
-    border-color: rgba(46, 204, 113, 0.32);
-    box-shadow: 0 16px 28px rgba(2, 6, 23, 0.08);
-    transform: translateY(-1px);
-  }
-
-  &[open] ${Icon} {
-    transform: rotate(45deg);
-  }
-`;
-
 const Summary = styled.summary`
   cursor: pointer;
   list-style: none;
@@ -145,7 +104,7 @@ const Summary = styled.summary`
   justify-content: space-between;
   gap: 14px;
   font-weight: 950;
-  color: #0b1220;
+  color: var(--text, #0f172a);
 
   &::-webkit-details-marker {
     display: none;
@@ -153,13 +112,49 @@ const Summary = styled.summary`
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.35);
+    box-shadow: 0 0 0 3px var(--focus-ring, rgba(46, 204, 113, 0.35));
     border-radius: 12px;
   }
 `;
 
 const Question = styled.span`
   min-width: 0;
+`;
+
+/** ✅ Declare Icon BEFORE Item because Item references it */
+const Icon = styled.span`
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 950;
+
+  color: var(--text, #0f172a);
+  background: color-mix(in srgb, var(--primary, #2ecc71) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary, #2ecc71) 24%, transparent);
+
+  transition: transform 0.2s ease;
+  flex: 0 0 auto;
+`;
+
+const Item = styled.details`
+  border: 1px solid var(--card-br, rgba(15, 23, 42, 0.1));
+  border-radius: var(--r-md, 16px);
+  background: var(--card-bg, rgba(255, 255, 255, 0.78));
+  box-shadow: var(--shadow-sm, 0 10px 22px rgba(2, 6, 23, 0.05));
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  &[open] {
+    border-color: color-mix(in srgb, var(--primary, #2ecc71) 32%, transparent);
+    box-shadow: var(--shadow-md, 0 16px 28px rgba(2, 6, 23, 0.08));
+    transform: translateY(-1px);
+  }
+
+  &[open] ${Icon} {
+    transform: rotate(45deg);
+  }
 `;
 
 const Answer = styled.div`
